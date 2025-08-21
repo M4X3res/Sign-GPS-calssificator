@@ -1,0 +1,25 @@
+*.mp4
+*.avi
+test2
+train
+Мус
+test
+new
+big_test
+segmentation
+yolov8
+errorData
+*.h5
+static
+build
+dep
+dist
+output
+*.spec
+<<<<<<< HEAD
+sings
+sings_text
+CNN_side
+=======
+>>>>>>> 850d524 (first commit)
+runs
