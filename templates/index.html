@@ -522,9 +522,19 @@ fetchGPX(requestURL).then(coordinates => {
   PictureMarkerSymbol,
   SimpleRenderer,
 ) {
+
   const vectorTileLayer = new VectorTileLayer({
-    url: "https://gis.maps.by/arcgis/rest/services/Hosted/VectorTile_240522/VectorTileServer",
-  });
+
+
+              url: "https://api.maps.by/api/vectorTile/VectorTileServer",
+
+              title: "vectorTile",
+
+              apiKey:
+
+                "$2a$10$HjQGLFcbSxufG2tXIF0LnuXIONY9WSxISngU/S.PFvf.TcVM/7EXS*$2a$10$HjQGLFcbSxufG2tXIF0Lnuq3.mkcSkvRlVbXCw/jcTwxLNjJZYOy6",
+
+            });
 
   const map = new Map({
     layers: [vectorTileLayer],

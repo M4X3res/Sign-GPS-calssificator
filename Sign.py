@@ -27,6 +27,9 @@ class Sign:
 
         self.number_sign = 0
 
+        self.latitude = None
+        self.longitude = None
+
         self.is_sign_side = []
     def get_azimuth(self):
         return self.azimuth

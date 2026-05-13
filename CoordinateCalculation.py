@@ -106,6 +106,8 @@ class CoordinateCalculation:
         return round(distance * 1000, 3)
 
     def calculation_four_dots(self, Turn):
+        if not Turn.coordinates:
+            return []
         result_points = []
         for lat1, lon1, az in self.calculate_current_points(Turn):
             lat2, lon2 = CoordinateCalculation.calculate_prew_point(lat1, lon1, az)

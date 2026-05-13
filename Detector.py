@@ -14,7 +14,7 @@ from ultralytics import YOLO
 
 import configs.config
 from configs.sign_config import *
-
+from utils import resource_path
 reader = easyocr.Reader(['be'])
 
 
@@ -26,10 +26,11 @@ class Detector:
         self.COLORS = [(0, 255, 0), (0, 0, 255), (255, 0, 0),
                        (255, 255, 0), (255, 0, 255), (0, 255, 255)]
         self.class_name = []
-        with open(r'./static/classes.txt', 'r') as f:
+        classes_file = resource_path("static/classes.txt")
+        with open(classes_file, 'r', encoding='utf-8') as f:
             self.class_name = [cname.strip() for cname in f.readlines()]
-        self.model = YOLO(
-            r'./CNN_side/best.pt')  # Замените 'yolov8n.pt' на путь к вашей модели, если нужно
+        model_file = resource_path("CNN_side/best.pt")
+        self.model = YOLO(model_file)  # Замените 'yolov8n.pt' на путь к вашей модели, если нужно
         self.counter = 0
         self.LaneDetector = LaneDetector()
     def find_rectangles(self, frame):
@@ -109,7 +110,8 @@ class Detector:
             if self.city_names:
                 text = difflib.get_close_matches(text, self.city_names)
             else:
-                with open(r'./static/cities_be.txt', 'r', encoding='utf-8') as file:
+                file_s = resource_path("static/cities_be.txt")
+                with open(file_s, 'r', encoding='utf-8') as file:
                     # Читаем строки из файла и помещаем их в массив
                     lines = file.readlines()
                 for line in lines:

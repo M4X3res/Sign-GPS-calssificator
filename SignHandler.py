@@ -11,6 +11,21 @@ from Converter import Converter
 from geopy.distance import geodesic
 from configs.sign_config import names_signs_for_side
 import matplotlib.pyplot as plt
+import math
+
+#TEST
+def haversine(lat1, lon1, lat2, lon2):
+    """
+    Расстояние между двумя точками GPS в метрах.
+    """
+    R = 6371e3  # радиус Земли в метрах
+    phi1 = math.radians(lat1)
+    phi2 = math.radians(lat2)
+    dphi = math.radians(lat2 - lat1)
+    dlambda = math.radians(lon2 - lon1)
+    a = math.sin(dphi/2)**2 + math.cos(phi1)*math.cos(phi2)*math.sin(dlambda/2)**2
+    return 2 * R * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+#TEST
 class SignHandler:
     __number_for_incorrect_evidences = 9999.99
     __screen_width = 1920
@@ -102,6 +117,22 @@ class SignHandler:
                 item.replace_car_coordinates(Turn)
                 straight_signs.append(item)
         return straight_signs, turn_signs
+
+    #TEST
+    def is_duplicate_sign(self, new_sign, threshold=40):
+        """
+        Проверяет, не ставился ли такой знак уже на карте в радиусе threshold метров.
+        """
+        for s in self.result_signs:
+            if s.number_sign != new_sign.number_sign:
+                continue
+            if s.latitude is None or s.longitude is None or new_sign.latitude is None or new_sign.longitude is None:
+                continue
+            dist = haversine(s.latitude, s.longitude, new_sign.latitude, new_sign.longitude)
+            if dist < threshold:
+                return True
+        return False
+    #TEST
 
     def __clean_frame(self, frame, frame_sign_to_add, evidences):
         not_added_signs = self.get_not_added_signs(frame, frame_sign_to_add)
@@ -207,8 +238,10 @@ class SignHandler:
                             self.signs[index].is_left = self.signs[index].pixel_coordinates_x[0] - \
                                                         self.signs[index].pixel_coordinates_x[-1] > 0
 
-                            if self.check_presence_of_nearby_sign(self.signs[index]):
+                        if self.check_presence_of_nearby_sign(self.signs[index]):
+                            if not self.is_duplicate_sign(self.signs[index], threshold=40):
                                 self.result_signs.append(self.signs[index])
+
 
                         signs_for_delete.append(self.signs[index])
         self.__signs_delete(signs_for_delete)

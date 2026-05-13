@@ -3,9 +3,9 @@ import sys
 import os
 
 def install_requirements():
-    req_file = "requirements"
+    req_file = "requirements.txt"
     if os.path.exists(req_file):
-        print("File 'requirements' not found.")
+        print("File 'requirements.txt' not found.")
         return
     print('⏳ Installing dependencies... ⏳')
     subprocess.check_call([sys.executable, "-m", "pip", "install", "--upgrade", "pip"])

@@ -16,10 +16,7 @@ dep
 dist
 output
 *.spec
-<<<<<<< HEAD
 sings
 sings_text
 CNN_side
-=======
->>>>>>> 850d524 (first commit)
 runs

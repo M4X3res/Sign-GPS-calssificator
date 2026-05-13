@@ -40,11 +40,9 @@ class PlayerHandler(MainWindow):
     def set_default_values_configs(self):
         config.FRAME_STEP = 5
         config.COUNT_PROCESSED_FRAMES = 0
-<<<<<<< HEAD
-        config.INDEX_OF_FRAME = 370000
-=======
-        config.INDEX_OF_FRAME = 590000
->>>>>>> 850d524 (first commit)
+
+        config.INDEX_OF_FRAME = 0
+
         config.INDEX_OF_VIDEO = 0
         config.INDEX_OF_All_FRAME = config.INDEX_OF_FRAME + (63600 * config.INDEX_OF_VIDEO)
         config.INDEX_OF_GPS = int(round(config.INDEX_OF_All_FRAME / 60, 0))

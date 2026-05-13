@@ -70,7 +70,7 @@ class VideoPlayerWidget(QWidget):
         setting_layout = QHBoxLayout()
 
         self.speed_combo = QComboBox()
-        self.speed_combo.addItems([ "1.0x", "1.5x", "2.0x", "2.5x", "3.0x", "3.5x", "3.5x", "4.0x", "4.5x", "5.0x"])
+        self.speed_combo.addItems(["1.0x", "0.05x", "0.1x", "0.25x", "0.5x", "0.75x", "1.5x", "2.0x", "2.5x", "3.0x", "3.5x", "3.5x", "4.0x", "4.5x", "5.0x"])
         self.speed_combo.setFixedWidth(100)
         self.speed_combo.currentIndexChanged.connect(self.change_speed)
         self.speed_combo.move(0,0)
