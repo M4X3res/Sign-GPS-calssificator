@@ -20,3 +20,11 @@ sings
 sings_text
 CNN_side
 runs
+venv_new/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyd
+*.dll
+*.lib
